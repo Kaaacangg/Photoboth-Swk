@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Photo by Swayanaka Palette (referensi: https://swayanaka.org) */
+  --background: #f8f9fa;
+  --background-subtle: #eff3f8;
+  --surface: #ffffff;
+  --surface-muted: #ececf0;
+
+  --primary: #005a6a;
+  --primary-hover: #004754;
+  --primary-foreground: #ffffff;
+
+  --brand-navy: #2c3e50;
+
+  --secondary: #b0c4de;
+  --secondary-foreground: #2c3e50;
+
+  --accent: #ff6b35;
+  --accent-hover: #e85d2a;
+  --accent-foreground: #ffffff;
+
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+
+  --foreground: #2c3e50;
+  --text-body: #364153;
+  --text-muted: #717182;
+
+  --border: #e6e6e6;
+  --border-accent: #e7edf5;
+  --ring: #005a6a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-brand-navy: var(--brand-navy);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-foreground: var(--foreground);
+  --color-body: var(--text-body);
+  --color-muted-foreground: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-accent: var(--border-accent);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+@keyframes booth-flash {
+  0% {
+    opacity: 0.98;
+  }
+  25% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+}
+
+.animate-booth-flash {
+  animation: booth-flash 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============================================================
+ * Standar Cetak 4R (4 x 6 inci) — Siap Chrome --kiosk-printing
+ * ============================================================ */
+@page {
+  size: 4in 6in;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 4in !important;
+    height: 6in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-4r {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 4in !important;
+    height: 6in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-only-4r img {
+    display: block !important;
+    width: 4in !important;
+    height: 6in !important;
+    object-fit: fill !important;
+  }
+}
